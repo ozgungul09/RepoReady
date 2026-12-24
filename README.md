@@ -1,5 +1,7 @@
 # RepoReady
 
+[Check a profile](https://ozgungul09.github.io/RepoReady/profile.html) · [Opt-in leaderboard](https://ozgungul09.github.io/RepoReady/leaderboard.html) · [Install for Chrome](https://ozgungul09.github.io/RepoReady/chrome-extension.html) · [Release checklist](https://ozgungul09.github.io/RepoReady/open-source-checklist.html) · [Check filenames](https://ozgungul09.github.io/RepoReady/filename-checker.html)
+
 [![RepoReady 100/100 on 2026-12-22](https://img.shields.io/badge/RepoReady-100%2F100%20%C2%B7%202026--12--22-5044db)](https://ozgungul09.github.io/RepoReady/?repo=ozgungul09%2FRepoReady)
 
 **Can someone run your project from its README?** Check onboarding hints, find paths that collide on Windows or macOS, and compare two repositories side by side.
@@ -89,3 +91,11 @@ The browser requests the default branch file tree directly from api.github.com. 
 [Tell us what happened on your first scan](https://github.com/ozgungul09/RepoReady/issues/2). A sentence about a useful or inaccurate result is enough. No need to share your repository.
 
 Found a real project where the report is wrong? Share a public example or a minimal set of filenames in an issue. See the [contributor guide](CONTRIBUTING.md). Released under the [MIT license](LICENSE).
+
+## Discovery and privacy
+
+The profile analyser checks public details and up to 30 recently updated repositories. The leaderboard lists only projects whose maintainers opt in. A reviewer confirms maintainer status before editing the entrants list in leaderboard.js. Never publish search history. Remove entries on request.
+
+The Chrome ZIP is an unpacked Manifest V3 extension. Extract it and load the directory at chrome://extensions in Developer mode. Open a public GitHub repository, click the extension and choose Scan. Source is in extension/. Keep the packaged scanner aligned with scanner.js, with credentials omitted on GitHub requests. Rebuild the ZIP from the contents of extension/ without an enclosing folder.
+
+Optional counts are disabled by default. See [analytics setup](ANALYTICS.md). The public [sitemap](https://ozgungul09.github.io/RepoReady/sitemap.xml) contains the canonical tool pages.

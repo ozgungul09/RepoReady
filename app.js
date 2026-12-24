@@ -117,6 +117,7 @@ $('form').onsubmit=async event=>{
   try{
     const name=repoName($('input').value)
     show(name,await scan(name))
+    window.rrCount?.('repo_scan')
     $('#name').tabIndex=-1
     $('#name').focus()
   }catch(error){

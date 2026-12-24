@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "RepoReady — GitHub repository checker",
+  "version": "1.0.0",
+  "description": "Review six repository checks and README hints for a public GitHub project on demand.",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Review this public repository"
+  }
+}
