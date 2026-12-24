@@ -47,8 +47,16 @@
 <p>Enter a second project or pick a previous scan to see what changed.</p>
 <form id="compareForm"><input id="other" aria-label="Second repository" placeholder="owner/repository" required maxlength="300"><button id="compareButton" class="primary">Compare</button></form>
 <select id="old" aria-label="Compare with previous scan"></select><p id="comparisonStatus" role="status"></p><div id="results"></div></section>
+</div>
+<section class="community-panel" id="community" aria-labelledby="community-title">
+<div class="community-intro"><span class="community-kicker">OPEN SOURCE · FREE</span><h2 id="community-title">Make the next review even better</h2><p>Fix one item, commit the change, then run a fresh scan. Compare it against your saved snapshot or enable the read-only Action to repeat the path checks on pull requests.</p></div>
+<div class="community-grid">
+<div><h3>Keep it handy</h3><p>If RepoReady helped, star it to find it again. <a href="https://github.com/ozgungul09/RepoReady#github-action">Add the GitHub Action</a> when your project is ready.</p><a href="https://github.com/ozgungul09/RepoReady">Star on GitHub ↗</a></div>
+<div><h3>Share the tool</h3><p>Send the tool itself to another developer. This link contains no draft, scan result or personal data.</p><div data-share-url="https://ozgungul09.github.io/RepoReady/"><button type="button" class="border" data-copy-tool>Copy tool link</button><label data-link-fallback hidden>Copy this public tool URL<input type="url" readonly data-link-input aria-label="Public tool URL"></label><p class="community-status" data-share-status role="status"></p></div></div>
+<div><h3>Help improve it</h3><p>Tell us about a check that helped or missed something, or choose a small issue to work on.</p><a href="https://github.com/ozgungul09/RepoReady/issues/2">Give feedback ↗</a><a href="https://github.com/ozgungul09/RepoReady/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">Good first issues ↗</a></div>
 </div></section>
+</section>
 <footer><a href="analytics.html">Activity &amp; privacy</a> · <a href="readme-checker.html">README checker</a> · <a href="https://github.com/ozgungul09/RepoReady#github-action">GitHub Action</a><br>v0.3.0 · Score based on paths. README text checked separately. Live scans send the project name to GitHub. <a href="https://github.com/ozgungul09/RepoReady/issues/new/choose">Report a bug ↗</a></footer>
 </main>
 <dialog><h2>How it works</h2><ol><li>Paste a public project link such as https://github.com/octocat/Hello-World.</li><li>We read the default branch’s file paths and README directly from GitHub. The sample stays offline.</li><li>Each of six checks counts equally. Four passes give 67 out of 100 after rounding.</li><li>Expand a row to see the evidence and next steps. Download saves a Markdown text file you can open in Notepad.</li></ol><p>Checks include common Windows restrictions and case or Unicode collisions. A filename can’t prove code quality, legal permission, test results or program eligibility. Custom folders may be missed.</p><button class="primary" id="close">Got it</button></dialog>
-<script src="scanner.js"></script><script src="draft.js"></script><script src="sharing.js"></script><script src="app.js"></script><script src="activity.js"></script></body></html>
+<script src="scanner.js"></script><script src="draft.js"></script><script src="sharing.js"></script><script src="app.js"></script><script src="activity.js"></script><script src="community.js"></script></body></html>

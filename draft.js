@@ -14,6 +14,8 @@ function reviewDraft(){
     : 'Start typing to see suggestions.'
   $('#suggestions').replaceChildren(...hints.map(h=>
     textElement('li',h.label+' — '+(h.message || (h.ok?'Likely match':h.tip)))))
+  const next=$('#draftNext')
+  if(next)next.hidden=!value
   $('#example').disabled=source.value.length>0
   $('#erase').disabled=!source.value
 }

@@ -1,7 +1,5 @@
 # RepoReady
 
-[Check a profile](https://ozgungul09.github.io/RepoReady/profile.html) · [Opt-in leaderboard](https://ozgungul09.github.io/RepoReady/leaderboard.html) · [Install for Chrome](https://ozgungul09.github.io/RepoReady/chrome-extension.html) · [Release checklist](https://ozgungul09.github.io/RepoReady/open-source-checklist.html) · [Check filenames](https://ozgungul09.github.io/RepoReady/filename-checker.html)
-
 [![RepoReady 100/100 on 2026-12-22](https://img.shields.io/badge/RepoReady-100%2F100%20%C2%B7%202026--12--22-5044db)](https://ozgungul09.github.io/RepoReady/?repo=ozgungul09%2FRepoReady)
 
 **Can someone run your project from its README?** Check onboarding hints, find paths that collide on Windows or macOS, and compare two repositories side by side.
@@ -10,7 +8,11 @@
 
 
 
-[Open RepoReady](https://ozgungul09.github.io/RepoReady/) · [Report a missed check](https://github.com/ozgungul09/RepoReady/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+**Try it in 30 seconds:** [Scan a public repository](https://ozgungul09.github.io/RepoReady/) · [Check a README draft](https://ozgungul09.github.io/RepoReady/readme-checker.html) · [Use the GitHub Action](#github-action)
+
+[Check a profile](https://ozgungul09.github.io/RepoReady/profile.html) · [Opt-in leaderboard](https://ozgungul09.github.io/RepoReady/leaderboard.html) · [Install for Chrome](https://ozgungul09.github.io/RepoReady/chrome-extension.html) · [Release checklist](https://ozgungul09.github.io/RepoReady/open-source-checklist.html) · [Check filenames](https://ozgungul09.github.io/RepoReady/filename-checker.html)
+
+If RepoReady helped, [star the repository](https://github.com/ozgungul09/RepoReady) to find updates later. [Share feedback](https://github.com/ozgungul09/RepoReady/issues/2) or [choose a good first issue](https://github.com/ozgungul09/RepoReady/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 A browser-based checklist for your first open-source release. Paste a public GitHub link, see which files a new contributor might struggle to find, and take a Markdown checklist back to your project. No account, token or installation required.
 
