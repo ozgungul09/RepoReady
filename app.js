@@ -46,6 +46,9 @@ function show(name,results,sample=false){
   const count=rows.filter(r=>r.ok).length
   const score=Math.round(count/rows.length*100)
   report={name,rows,score,sample,review:results.review,note:results.note,date:new Date().toISOString()}
+  $('#share').hidden=sample
+  $('#share').textContent='Copy rescan link'
+  $('#sharedLink').hidden=true
   $('#name').textContent=name
   $('#kind').textContent=sample?'Sample report':'GitHub report'
   $('#summary').textContent=count+' of '+rows.length+' checks passed'
@@ -88,7 +91,7 @@ $('#download').onclick=()=>{
 tabs.forEach(tab=>tab.onclick=()=>render(tab.dataset.mode))
 $('#fix').onclick=()=>{
   render('todo')
-  const first=$('details')
+  const first=$('#rows details')
   first.open=true
   first.querySelector('summary').focus()
   first.scrollIntoView({block:'center'})
@@ -270,3 +273,45 @@ if(shared)try{
   $('input').value=repoName(shared)
   $('#status').textContent='Shared repository ready. Select Scan repository to check the current version.'
 }catch{}
+
+const source=$('#source')
+function reviewDraft(){
+  const value=source.value.trim()
+  const hints=value?readmeReview(value):[]
+  $('#matches').textContent=value
+    ? hints.filter(h=>h.ok).length+' of '+hints.length+' README hints matched'
+    : 'Start typing to see suggestions.'
+  $('#suggestions').replaceChildren(...hints.map(h=>
+    textElement('li',h.label+' — '+(h.ok?'Likely match':h.tip))))
+  $('#example').disabled=source.value.length>0
+  $('#erase').disabled=!source.value
+}
+source.oninput=reviewDraft
+$('#example').onclick=()=>{
+  source.value='# Pocket Notes\n\nPocket Notes helps students organise revision notes offline.\n\n## Usage\n\nSelect New note, type a title and press Save.'
+  reviewDraft()
+  source.focus()
+}
+$('#erase').onclick=()=>{
+  source.value=''
+  reviewDraft()
+  source.focus()
+}
+reviewDraft()
+if(location.hash==='#lab') $('#lab').open=true
+
+$('#share').onclick=async()=>{
+  const current=report
+  if(current.sample)return
+  const url='https://ozgungul09.github.io/RepoReady/?repo='+encodeURIComponent(current.name)
+  $('#sharedLink').hidden=true
+  try{
+    await navigator.clipboard.writeText(url)
+    if(current===report) $('#share').textContent='Rescan link copied'
+  }catch{
+    if(current!==report)return
+    $('#address').value=url
+    $('#sharedLink').hidden=false
+    $('#address').select()
+  }
+}
