@@ -193,6 +193,8 @@ function updateTools(){
   recent()
   $('#templates').value='readme'
   $('#badge').disabled=report.sample
+  $('#liveBadge').disabled=report.sample
+  $('#cardStatus').textContent=''
   $('#other').value=''
   $('#comparisonStatus').textContent=''
   fillTemplate()
@@ -213,8 +215,10 @@ function fillTemplate(){
     readme:report.review?'<!-- Suggested additions for '+project+' — review before appending -->\n\n'+(missing.length?missing.map(k=>parts[k]).join('\n\n'):'## Troubleshooting\n\n[Describe one common failure and how to recover.]'):'# '+project+'\n\n'+Object.values(parts).join('\n\n'),
     contributing:'# Contributing to '+project+'\n\n1. [Check existing issues]('+base+'/issues).\n2. Fork the repository and create a branch.\n3. [Describe local setup.]\n4. [Add the test command.]\n5. Submit a pull request with a summary and test results.',
     checklist:'# '+project+' follow-up\n\n'+[...report.rows.filter(r=>!r.ok).map(r=>'- [ ] '+r.label+' — '+r.steps[0]),...(report.review||[]).filter(r=>!r.ok).map(r=>'- [ ] '+r.tip),'- [ ] Ask a first-time contributor to try the setup.'].join('\n'),
+    liveBadge:badgeMarkdown(name),
     badge:'[![RepoReady '+report.score+'/100 on '+date+'](https://img.shields.io/badge/RepoReady-'+report.score+'%2F100%20%C2%B7%20'+date.replaceAll('-','--')+'-5044db)](https://ozgungul09.github.io/RepoReady/?repo='+encodeURIComponent(name)+')'
   }
+  $('#badgeHelp').hidden=$('#templates').value!=='liveBadge'
   $('#draft').value=templates[$('#templates').value]
   $('#copy').textContent='Copy Markdown'
 }
@@ -288,4 +292,20 @@ $('#share').onclick=async()=>{
     $('#sharedLink').hidden=false
     $('#address').select()
   }
+}
+
+$('#card').onclick=()=>{
+  const current=report
+  const canvas=document.createElement('canvas')
+  drawCard(canvas,current)
+  canvas.toBlob(blob=>{
+    if(current!==report)return
+    if(!blob){$('#cardStatus').textContent='Could not create the image.';return}
+    const link=document.createElement('a')
+    link.download='RepoReady-'+current.name.replace(/[^a-z0-9_.-]+/gi,'-')+'.png'
+    link.href=URL.createObjectURL(blob)
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    $('#cardStatus').textContent='PNG created. It includes the repository name and check results.'
+  },'image/png')
 }

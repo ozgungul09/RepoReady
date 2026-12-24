@@ -40,6 +40,12 @@ jobs:
 
 Open the run summary to see the six path checks and separate README hints. Missing items are advisory. Outputs `score` and `missing` let you set your own thresholds. The action reads the checked-out Git HEAD, ignores uncommitted files and skips README symlinks and blobs over 512,000 bytes. It makes no API calls and runs no project scripts. To test locally in a clone of RepoReady, run `node action.js` with Git and Node 24.
 
+## Automatic badge
+
+Want a badge that updates after pushes? [Download the workflow](https://raw.githubusercontent.com/ozgungul09/RepoReady/main/repoready.yml) and save it as `.github/workflows/repoready.yml` in a public project. Use this in place of the advisory example above. The workflow has read-only permissions. It runs on the default branch and fails if any of the six path checks need attention. It can also fail for workflow errors. Open the job summary for the numeric score.
+
+After the first push, scan your project in [RepoReady](https://ozgungul09.github.io/RepoReady/), select **Automatic pass/fail badge** in the Markdown toolkit and paste the generated line into your README. Click the badge to inspect its runs. For a dated numeric image instead, choose **Save scorecard PNG**. It shows the repository name and six results without paths or README text.
+
 ## Try a one-minute review
 
 1. Choose **Try a sample**. The example scores 67/100 because it passes four of six checks.
@@ -72,7 +78,7 @@ A score of 100 cannot tell you whether tests pass, documentation is useful or a 
 
 ## Run locally
 
-Download and extract the source archive. Open index.html in a modern browser with draft.js, app.js, scanner.js, style.css and logo.svg beside it. The sample works offline. Run `node --test` with Node 24 for automated checks.
+Download and extract the source archive. Open index.html in a modern browser with sharing.js, draft.js, app.js, scanner.js, style.css and logo.svg beside it. The sample works offline. Run `node --test` with Node 24 for automated checks.
 
 ## Data and limits
 
