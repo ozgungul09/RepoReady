@@ -1,6 +1,10 @@
 # Contributing to RepoReady
 
+New to open source? You do not have to write code to help. [Share a short result from your first scan](https://github.com/ozgungul09/RepoReady/issues/2), or browse [good first issues](https://github.com/ozgungul09/RepoReady/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Check the comments and open pull requests before picking a task; tell us which one you are working on so others do not duplicate it.
+
 Start with a small reproducible problem. Search existing issues first. Include a public example or a few fictional paths and the expected result. Keep private paths and access tokens out of reports.
+
+Keep each PR focused on one task. Start from the latest upstream main, preserve existing behavior and avoid unrelated reformatting. Share test results and screenshots or a concise before/after comparison when relevant.
 
 1. Fork the project, clone your fork and create a branch.
 2. For a scanner change, add a failing example to scanner.test.js. Run `node --test` with Node 24.

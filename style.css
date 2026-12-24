@@ -109,3 +109,19 @@ td,th{padding:10px;border-bottom:1px solid var(--line)}
 #address{overflow-wrap:anywhere}
 .guide{max-width:720px;margin:28px auto;line-height:1.6}
 .guide p{margin:8px 0 18px}
+
+.community-panel{max-width:1040px;margin:24px auto;padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:18px;background:var(--card);overflow-wrap:anywhere}
+#draftNext{max-width:720px}
+.community-kicker{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1.2px}
+.community-intro h2{margin:4px 0 6px}
+.community-intro p{font-size:14px}
+.community-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.community-grid>div{min-width:0;border:1px solid var(--line);border-radius:12px;padding:14px}
+.community-grid h3{font-size:16px}
+.community-grid p{font-size:14px;margin:6px 0 10px}
+.community-grid a{display:inline-block;margin:4px 10px 4px 0}
+.community-grid button{max-width:100%;white-space:normal;text-align:left}
+.community-grid label{display:block;font-size:13px;margin-top:8px;color:var(--muted)}
+.community-grid input{display:block;border:1px solid var(--line);width:100%;max-width:100%;padding:8px;border-radius:8px;font-size:12px}
+.community-status:empty{display:none}
+@media(max-width:740px){.community-grid{grid-template-columns:1fr}.community-panel{margin:18px auto}}
