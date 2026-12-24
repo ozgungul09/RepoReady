@@ -1,0 +1,34 @@
+;(function(){
+const $=selector=>document.querySelector(selector)
+function textElement(tag,text){
+  const item=document.createElement(tag)
+  item.textContent=text
+  return item
+}
+const source=$('#source')
+function reviewDraft(){
+  const value=source.value.trim()
+  const hints=value?readmeReview(value):[]
+  $('#matches').textContent=value
+    ? hints.filter(h=>h.ok).length+' of '+hints.length+' README hints matched'
+    : 'Start typing to see suggestions.'
+  $('#suggestions').replaceChildren(...hints.map(h=>
+    textElement('li',h.label+' — '+(h.ok?'Likely match':h.tip))))
+  $('#example').disabled=source.value.length>0
+  $('#erase').disabled=!source.value
+}
+source.oninput=reviewDraft
+$('#example').onclick=()=>{
+  source.value='# Pocket Notes\n\nPocket Notes helps students organise revision notes offline.\n\n## Usage\n\nSelect New note, type a title and press Save.'
+  reviewDraft()
+  source.focus()
+}
+$('#erase').onclick=()=>{
+  source.value=''
+  reviewDraft()
+  source.focus()
+}
+reviewDraft()
+if(location.hash==='#lab') $('#lab').open=true
+
+})()

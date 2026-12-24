@@ -14,9 +14,31 @@ A browser-based checklist for your first open-source release. Paste a public Git
 
 ## Check a draft before pushing
 
-[Open the README checker](https://ozgungul09.github.io/RepoReady/#lab) and load the example. Add a `## Setup` heading and explain how to run the project. Watch the hints change as you type. RepoReady keeps the draft in the tab and leaves your scan history untouched. A matching heading cannot prove the steps work.
+[Open the README checker](https://ozgungul09.github.io/RepoReady/readme-checker.html) and load the example. Add a `## Setup` heading and explain how to run the project. Watch the hints change as you type. RepoReady keeps the draft in the tab and leaves your scan history untouched. A matching heading cannot prove the steps work.
 
 After a live scan, **Copy rescan link** gives a teammate a link with just the public repository name. They choose when to scan the current version. To preserve today's results, download the report instead.
+
+## GitHub Action
+
+Get a checklist in the Actions job summary on each pull request. Save this as `.github/workflows/repoready.yml` after the v0.3.0 release. For reproducible runs, pin actions to reviewed commit SHAs.
+
+```yaml
+name: RepoReady
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ozgungul09/RepoReady@v0.3.0
+        id: readiness
+```
+
+Open the run summary to see the six path checks and separate README hints. Missing items are advisory. Outputs `score` and `missing` let you set your own thresholds. The action reads the checked-out Git HEAD, ignores uncommitted files and skips README symlinks and blobs over 512,000 bytes. It makes no API calls and runs no project scripts. To test locally in a clone of RepoReady, run `node action.js` with Git and Node 24.
 
 ## Try a one-minute review
 
@@ -50,7 +72,7 @@ A score of 100 cannot tell you whether tests pass, documentation is useful or a 
 
 ## Run locally
 
-Download and extract the source archive. Open index.html in a modern browser with app.js, scanner.js, style.css and logo.svg beside it. The sample works offline. Run `node --test` with Node 24 for automated checks.
+Download and extract the source archive. Open index.html in a modern browser with draft.js, app.js, scanner.js, style.css and logo.svg beside it. The sample works offline. Run `node --test` with Node 24 for automated checks.
 
 ## Data and limits
 

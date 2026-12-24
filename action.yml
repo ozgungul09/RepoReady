@@ -1,0 +1,14 @@
+name: RepoReady repository checklist
+description: Check tracked paths and README hints in a checked-out Git commit.
+author: ozgungul09
+branding:
+  icon: check-square
+  color: purple
+outputs:
+  score:
+    description: Percentage of the six path checks passed, rounded to an integer
+  missing:
+    description: Number of path checks to review
+runs:
+  using: node24
+  main: action.js

@@ -107,3 +107,5 @@ td,th{padding:10px;border-bottom:1px solid var(--line)}
 .editor li{margin-bottom:7px}
 .actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #address{overflow-wrap:anywhere}
+.guide{max-width:720px;margin:28px auto;line-height:1.6}
+.guide p{margin:8px 0 18px}
