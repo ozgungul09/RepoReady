@@ -16,7 +16,7 @@ A browser-based checklist for your first open-source release. Paste a public Git
 
 ## Check a draft before pushing
 
-[Open the README checker](https://ozgungul09.github.io/RepoReady/readme-checker.html) and load the example. Add a `## Setup` heading and explain how to run the project. Watch the hints change as you type. RepoReady keeps the draft in the tab and leaves your scan history untouched. A matching heading cannot prove the steps work.
+[Open the README checker](https://ozgungul09.github.io/RepoReady/readme-checker.html) and load the example. Add a `## Setup` heading to see the empty-heading warning. Add a link to a setup guide for a partial match, or describe the requirements and steps for a likely match. Watch the hints change as you type. RepoReady keeps the draft in the tab and leaves your scan history untouched. It never follows documentation links or verifies that the steps work.
 
 After a live scan, **Copy rescan link** gives a teammate a link with just the public repository name. They choose when to scan the current version. To preserve today's results, download the report instead.
 
@@ -57,7 +57,7 @@ After the first push, scan your project in [RepoReady](https://ozgungul09.github
 
 ## New in v0.2.0
 
-- **README review** looks for a descriptive line and English phrases about setup, usage and contributions. Setup also recognizes Turkish headings such as `## Kurulum` and `## Başlarken`. It skips common fenced code and comments. These clues cannot establish whether the instructions work.
+- **README review** looks for a descriptive line and English phrases about setup, usage and contributions. Setup also recognizes Turkish headings such as `## Kurulum` and `## Başlarken`. Empty setup headings do not count, links to separate documentation are partial, and likely instructions count as a match. Fenced examples outside setup and HTML comments are ignored. This is a heuristic, separate from the six file/path checks; it cannot establish whether the instructions or links work.
 - **Markdown toolkit** generates missing sections, a contribution guide and a project-specific checklist. Edit placeholders before publishing. If the README could not be read, check the existing file before using the starter.
 - **Score badges** use Shields.io. Select the badge after a live scan and paste the Markdown into your README. Regenerate after changes. Each image is a dated snapshot, and the link pre-fills a new scan.
 - **Comparison and history** let you compare a second repository or a saved result. Pick a recent project to scan it again. Clear history removes the local list.

@@ -31,8 +31,14 @@ async function initPopup(){
         results.append(li)
       }
       const li=document.createElement('li')
-      li.textContent=rows.review?rows.review.filter(r=>r.ok).length+' of 4 README hints matched':rows.note
+      li.textContent=rows.review?rows.review.filter(r=>r.ok).length+' of 4 README hints matched'+(rows.review.some(r=>r.status==='docs')?' · setup docs linked (partial)':''):rows.note
       results.append(li)
+      const setup=rows.review?.find(r=>r.label==='Setup')
+      if(setup && setup.status!=='instructions'){
+        const detail=document.createElement('li')
+        detail.textContent=setup.message
+        results.append(detail)
+      }
       report.href='https://ozgungul09.github.io/RepoReady/?repo='+encodeURIComponent(name)
       report.hidden=false
     }catch(error){state.textContent=error.message||'Unable to scan. Try again later.'}

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "RepoReady — GitHub repository checker",
-  "version": "1.0.0",
+  "name": "RepoReady \u2014 GitHub repository checker",
+  "version": "1.0.1",
   "description": "Review six repository checks and README hints for a public GitHub project on demand.",
   "permissions": [
     "activeTab"
