@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>RepoReady</title>
+<style>
+body{width:330px;margin:0;padding:20px;font:14px/1.5 system-ui;color:#191a33;background:#f7f7ff}
+h1{font-size:21px;margin:0}p{overflow-wrap:anywhere;color:#515572}
+button{background:#5044db;color:white;font:inherit;font-weight:600;border:0;border-radius:10px;width:100%;padding:11px;cursor:pointer}
+button:disabled{opacity:.55}ul{list-style:none;padding:0}li{padding:7px 0;border-bottom:1px solid #ddddee}a{color:#5044db}strong{overflow-wrap:anywhere}
+</style></head>
+<body><h1>RepoReady</h1><p id="project">Open a public repository on github.com.</p>
+<button id="run" disabled>Scan public repository</button>
+<p role="status" id="state"></p><ul id="results"></ul>
+<a id="report" target="_blank" rel="noopener noreferrer" hidden>Open in RepoReady ↗</a>
+<p>Only scan public projects. Scanning sends the displayed name to GitHub’s API. No browsing history or analytics.</p>
+<script src="scanner.js"></script><script src="popup.js"></script></body></html>

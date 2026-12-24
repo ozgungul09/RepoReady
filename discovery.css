@@ -1,0 +1,26 @@
+.waypoints{display:flex;align-items:center;justify-content:center;gap:6px 20px;flex-wrap:wrap;padding:12px 4%;border-bottom:1px solid var(--line);background:var(--card)}
+.waypoints a{font-size:14px;padding:4px 0}
+.waypoints a[aria-current]{color:var(--fg);border-bottom:2px solid var(--accent)}
+.collection{max-width:940px;padding-bottom:32px}
+.panel{border:1px solid var(--line);background:var(--card);padding:clamp(18px,3vw,32px);border-radius:18px;margin:18px 0;overflow-wrap:anywhere}
+.panel h3{margin:5px 0;font-size:20px}
+.panel p{margin:8px 0 14px}
+.eyebrow,.positive{font-size:12px;letter-spacing:1.4px;font-weight:700;color:var(--accent)}
+.positive{color:var(--green)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:14px}
+.tiles .panel{margin:0}
+.project{display:block;font-size:18px;margin-top:18px}
+.panel code{font-size:.94em;background:var(--soft);color:var(--fg);padding:2px 4px;border-radius:5px;overflow-wrap:anywhere}
+.collection li{margin:12px 0}
+.collection .primary{display:inline-block;border-radius:10px}
+.collection table{table-layout:auto}
+.collection th,.collection td{padding:12px 6px}
+.collection th:nth-child(2){width:39%}
+#message,#notice,.centered{text-align:center;margin:14px auto;color:var(--muted);font-size:14px}
+.panel input[type=checkbox]{width:auto;accent-color:var(--accent);margin-right:9px}
+.steps label{display:block;cursor:pointer;padding:15px 0;border-bottom:1px solid var(--line)}
+.steps progress{width:100%;accent-color:var(--accent)}
+@media(max-width:540px){.waypoints{gap:3px 12px}.waypoints a{font-size:13px}.collection table{font-size:12px}.collection td,.collection th{padding:9px 3px}.collection .panel{padding:16px}.collection h2{font-size:21px}}
+.panel #warnings{overflow-wrap:anywhere}
+.panel .project{overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){body:has(.collection){--bg:#101120;--card:#1b1d32;--fg:#f2f2ff;--muted:#b1b6cf;--line:#343751;--accent:#b8b2ff;--soft:#302e54;--green:#73eac1;color-scheme:dark}}

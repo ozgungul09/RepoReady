@@ -5,10 +5,11 @@
 <title>RepoReady — GitHub repository readiness checker</title>
 <meta name="description" content="Compare public GitHub repositories, find README gaps, check Windows and macOS path compatibility and generate Markdown checklists.">
 <meta property="og:title" content="RepoReady — Compare public GitHub projects"><meta property="og:description" content="Find README gaps and cross-platform filename issues. Generate a Markdown checklist without signing in."><link rel="canonical" href="https://ozgungul09.github.io/RepoReady/"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
-</head>
+<link rel="stylesheet" href="discovery.css"></head>
 <body>
 <header><nav><strong><img src="logo.svg" alt="" width="35" height="35">RepoReady</strong>
 <button id="help">How it works</button><button id="theme" aria-label="Toggle dark mode">☾</button></nav></header>
+<div class="waypoints" role="navigation" aria-label="Tools"><a href="./" aria-current="page">Scan</a><a href="readme-checker.html">README</a><a href="profile.html">Profile</a><a href="leaderboard.html">Leaderboard</a><a href="open-source-checklist.html">Checklist</a><a href="chrome-extension.html">Chrome</a><a href="filename-checker.html">Filenames</a></div>
 <main>
 <div class="intro"><h1>Is your repo ready?</h1>
 <p>Find missing setup steps and filenames that break on Windows or macOS.</p></div>
@@ -47,7 +48,7 @@
 <form id="compareForm"><input id="other" aria-label="Second repository" placeholder="owner/repository" required maxlength="300"><button id="compareButton" class="primary">Compare</button></form>
 <select id="old" aria-label="Compare with previous scan"></select><p id="comparisonStatus" role="status"></p><div id="results"></div></section>
 </div></section>
-<footer><a href="readme-checker.html">README checker</a> · <a href="https://github.com/ozgungul09/RepoReady#github-action">GitHub Action</a><br>v0.3.0 · Score based on paths. README text checked separately. Live scans send the project name to GitHub. <a href="https://github.com/ozgungul09/RepoReady/issues/new/choose">Report a bug ↗</a></footer>
+<footer><a href="analytics.html">Activity &amp; privacy</a> · <a href="readme-checker.html">README checker</a> · <a href="https://github.com/ozgungul09/RepoReady#github-action">GitHub Action</a><br>v0.3.0 · Score based on paths. README text checked separately. Live scans send the project name to GitHub. <a href="https://github.com/ozgungul09/RepoReady/issues/new/choose">Report a bug ↗</a></footer>
 </main>
 <dialog><h2>How it works</h2><ol><li>Paste a public project link such as https://github.com/octocat/Hello-World.</li><li>We read the default branch’s file paths and README directly from GitHub. The sample stays offline.</li><li>Each of six checks counts equally. Four passes give 67 out of 100 after rounding.</li><li>Expand a row to see the evidence and next steps. Download saves a Markdown text file you can open in Notepad.</li></ol><p>Checks include common Windows restrictions and case or Unicode collisions. A filename can’t prove code quality, legal permission, test results or program eligibility. Custom folders may be missed.</p><button class="primary" id="close">Got it</button></dialog>
-<script src="scanner.js"></script><script src="draft.js"></script><script src="sharing.js"></script><script src="app.js"></script></body></html>
+<script src="scanner.js"></script><script src="draft.js"></script><script src="sharing.js"></script><script src="app.js"></script><script src="activity.js"></script></body></html>
