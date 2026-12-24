@@ -43,17 +43,22 @@ function portability(files){
   return [...issues]
 }
 
-function hasTurkishSetupHeading(text){
+// Retain code inside a real setup section, but never interpret its contents as headings.
+function setupLines(text){
+  const result=[]
   let fence=''
+  let example=false
   let inComment=false
   for(let line of text.split(/\r?\n/)){
     const marker=/^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
     if(fence){
       if(marker && marker[1][0]===fence[0] && marker[1].length>=fence.length && !marker[2].trim()) fence=''
+      else if(!example) result.push({line,code:true})
       continue
     }
     if(!inComment && marker && (marker[1][0]==='~' || !marker[2].includes('`'))){
       fence=marker[1]
+      example=/^(md|markdown)\b/i.test(marker[2].trim())
       continue
     }
     if(inComment){
@@ -68,19 +73,89 @@ function hasTurkishSetupHeading(text){
       line=line.slice(0,comment)
       inComment=true
     }
-    if(/^ {0,3}#{1,6}[ \t]+(?:kurulum|başlarken)(?:[ \t]+#+)?[ \t]*$/iu.test(line)) return true
+    result.push({line,code:false})
   }
-  return false
+  return result
+}
+
+const setupHeading=/^(?:(?:install(?:ation|ing)?|getting started|quick[ -]?start|prerequisites?|run locally|set[ -]?up)(?:\s+(?:guide|instructions|steps))?|kurulum|başlarken)$/iu
+const setupWords=/\b(install\w*|getting started|quick ?start|prerequisites|run locally|setup|no installation)\b/i
+const setupLink=/(?:\[[^\[\]\n]{1,500}\]\((?:[^()\n]|\([^()\n]*\)){1,2048}\)|\[[^\[\]\n]{1,500}\]\[[^\[\]\n]{1,500}\]|<https?:\/\/[^>\s]+>|https?:\/\/[^\s<>]+)/gi
+const pointerWords=new Set('for full more further detailed complete external separate official setup installation install instructions instruction steps documentation docs doc details information guide manual reference page see read refer to follow visit check go click open the a our this below here at on in are is available found please kurulum için bakın belgelere belgeler rehber burada'.split(' '))
+function isDocsPointer(value){
+  const words=value.toLowerCase().match(/[\p{L}\d]+/gu)||[]
+  return words.every(word=>pointerWords.has(word))
+}
+
+function setupContent(lines){
+  let link=false
+  for(const {line,code} of lines){
+    let value=line.trim().replace(/^(?:[-+*]|\d+[.)])\s+/, '').trim()
+    if(!value || /^(?:[-*_]{3,}|(?:todo|tbd)\b.*|coming soon[.!:]?|placeholder[.!:]?|add setup instructions here[.!:]?|\[[^\[\]]+\]|\[[^\]]+\]:\s*.+)$/i.test(value)) continue
+    if(code || /^(?: {4}|\t)\S/.test(line)){
+      if(!/^(?:#|\/\/|<!--|\.{3}$)/.test(value)) return 'instructions'
+      continue
+    }
+    // Badges and images are not an installation guide. Do not fetch or validate links.
+    value=value.replace(/!?\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)|!\[[^\]]*\]\([^)]*\)/g,'').trim()
+    const links=value.match(setupLink)
+    if(links){
+      link=true
+      value=value.replace(setupLink,' ').trim()
+      // A short pointer to separate documentation should be partial, not a full match.
+      if(isDocsPointer(value)) continue
+    }
+    // Recognise content conservatively: a command, a sentence or a short instruction.
+    if(!isDocsPointer(value) && /[\p{L}\d]/u.test(value) && (/\s/.test(value.trim()) || /^`[^`]+`$/.test(value))) return 'instructions'
+  }
+  return link?'docs':'empty'
+}
+
+function reviewSetup(text){
+  const sections=[], outside=[]
+  let active=null
+  const tokens=setupLines(text)
+  for(let i=0;i<tokens.length;i++){
+    const token=tokens[i]
+    let heading=!token.code && /^ {0,3}(#{1,6})[ \t]+(.+?)\s*$/.exec(token.line)
+    const next=tokens[i+1]
+    if(!heading && !token.code && token.line.trim() && next && !next.code){
+      const underline=/^ {0,3}(=+|-+)[ \t]*$/.exec(next.line)
+      if(underline){ heading=[null,underline[1][0]==='='?'#':'##',token.line.trim()]; i++ }
+    }
+    if(heading){
+      const label=heading[2].replace(/[ \t]+#+[ \t]*$/, '').trim()
+      if(active && heading[1].length<=active.level) active=null
+      if(setupHeading.test(label)){
+        active={level:heading[1].length,lines:[]}
+        sections.push(active)
+      }
+      continue
+    }
+    if(active) active.lines.push(token)
+    else if(!token.code && setupWords.test(token.line)) outside.push(token)
+  }
+  const states=sections.map(s=>setupContent(s.lines))
+  // Do not let a casual keyword elsewhere override an explicitly empty or link-only heading.
+  if(!sections.length) states.push(setupContent(outside))
+  const state=states.includes('instructions')?'instructions':states.includes('docs')?'docs':sections.length?'empty':'missing'
+  const tips={
+    instructions:'Likely setup instructions found. Test them from a fresh checkout.',
+    docs:'Partial: links to separate setup docs. Check that the link works and the instructions are complete.',
+    empty:'Heading found, no instructions yet. Add the requirements and steps to run the project.',
+    missing:'Explain how to install or open the project. Include prerequisites.'
+  }
+  return {label:'Setup',ok:state==='instructions',tip:tips[state],status:state,message:tips[state]}
 }
 
 function readmeReview(text){
   const prose=text.replace(/^(?:```|~~~)[\s\S]*?^(?:```|~~~).*$/gm,'').replace(/<!--[\s\S]*?-->/g,'')
   return [
     ['Project purpose',prose.split('\n').some(line=>/^[\p{L}\d]/u.test(line.trim()) && line.trim().length>=40),'Describe who it helps and what problem it solves in a sentence.'],
-    ['Setup',/\b(install\w*|getting started|quick ?start|prerequisites|run locally|setup|no installation)\b/i.test(prose) || hasTurkishSetupHeading(text),'Explain how to install or open the project. Include prerequisites.'],
+    ['Setup',false,''],
     ['Usage',/\b(usage|examples?|how to use|try (it|a|the)|tutorial|demo)\b/i.test(prose),'Give one example input and the expected result.'],
     ['Contributing',/\b(contribut\w*|pull requests?|report a bug)\b/i.test(prose),'Link to the contribution guide or issue tracker.']
-  ].map(([label,ok,tip])=>({label,ok,tip}))
+  ].map(([label,ok,tip])=>label==='Setup'?reviewSetup(text):({label,ok,tip}))
 }
 
 async function scan(name) {

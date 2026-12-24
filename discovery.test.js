@@ -65,3 +65,25 @@ test('popup waits for a click, scans the public repo and renders six results',as
   assert.match(nodes['#state'].textContent,/2 of 6/)
   assert.equal(nodes['#report'].href,'https://ozgungul09.github.io/RepoReady/?repo=acme%2Fnotes')
 })
+
+test('extension uses the same setup status as the website',()=>{
+  const main=require('./scanner').readmeReview, extension=require('./extension/scanner').readmeReview
+  for(const text of ['## Setup','## Setup\n[Guide](docs/setup.md)','## Setup\nRun npm install.','## Kurulum\nNode.js yükleyin.']){
+    assert.deepEqual(extension(text), main(text))
+  }
+})
+
+test('extension renders a partial setup guide without following its link',async()=>{
+  const vm=require('node:vm'),nodes={},calls=[]
+  const context={URL,AbortSignal,TextEncoder,
+    chrome:{tabs:{query:async()=>[{url:'https://github.com/acme/notes'}]}},
+    document:{querySelector:key=>nodes[key]??={children:[],append(el){this.children.push(el)},replaceChildren(){this.children=[]}},createElement:()=>({})},
+    fetch:async(url,options)=>{
+      calls.push([url,options.credentials]);return url.includes('/trees/')?{ok:true,json:async()=>({tree:[{type:'blob',path:'README.md',sha:'a'.repeat(40)}]})}:{ok:true,text:async()=>'## Setup\n[Guide](https://example.com/setup)'}
+    }
+  }
+  for(const file of ['scanner.js','popup.js'])await vm.runInNewContext(fs.readFileSync('extension/'+file,'utf8'),context)
+  await new Promise(resolve=>setImmediate(resolve));await nodes['#run'].onclick()
+  assert.equal(calls.length,2);assert.ok(calls.every(([url,credentials])=>url.startsWith('https://api.github.com/')&&credentials==='omit'))
+  assert.ok(nodes['#results'].children.some(r=>r.textContent.includes('Partial: links to separate setup docs')))
+})

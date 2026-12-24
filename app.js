@@ -80,8 +80,8 @@ $('#download').onclick=()=>{
     if(!r.ok) r.steps.forEach((s,i)=>lines.push((i+1)+'. '+s))
     lines.push('')
   }
-  lines.push('## README review','',report.note||'English hints and Turkish setup headings, separate from the score.')
-  for(const r of report.review||[]) lines.push('- '+r.label+' — '+(r.ok?'Likely match':r.tip))
+  lines.push('## README review','',report.note||'English hints and Turkish setup headings, separate from the score. Linked setup docs are partial; links are not checked.')
+  for(const r of report.review||[]) lines.push('- '+r.label+' — '+(r.message || (r.ok?'Likely match':r.tip)))
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown'}))
   link.download='RepoReady-'+name.replace(/[^\w.-]+/g,'-')+'.md'
@@ -176,7 +176,7 @@ function updateTools(){
   if(report.review){
     for(const r of report.review){
       const line=document.createElement('div')
-      line.append(textElement('b',(r.ok?'✓ ':'○ ')+r.label),textElement('p',r.ok?'Found a likely match.':r.tip))
+      line.append(textElement('b',(r.ok?'✓ ':r.status==='docs'?'◐ ':'○ ')+r.label),textElement('p',r.message || (r.ok?'Found a likely match.':r.tip)))
       pane.append(line)
     }
   }else pane.append(textElement('p',report.note))
@@ -206,9 +206,10 @@ function fillTemplate(){
   const base='https://github.com/'+name
   const date=report.date.slice(0,10)
   const missing=report.review?.filter(r=>!r.ok).map(r=>r.label)??[]
+  const setup=report.review?.find(r=>r.label==='Setup')
   const parts={
     'Project purpose':'[Describe what '+project+' does and who it helps.]',
-    Setup:'## Setup\n\n[Requirements and steps to run '+project+' locally.]',
+    Setup:setup?.status==='docs'?'<!-- Review the existing setup documentation link and add a brief getting-started note if helpful. -->':setup?.status==='empty'?'<!-- Add the following under the existing setup heading. -->\n\n[Requirements and steps to run '+project+' locally.]':'## Setup\n\n[Requirements and steps to run '+project+' locally.]',
     Usage:'## Usage\n\n[Show one input and its expected output.]',
     Contributing:'## Contributing\n\nPlease [open an issue]('+base+'/issues) to discuss ideas.'
   }

@@ -4,11 +4,18 @@ const {reportFor}=require('./action')
 const blob=(name,size=40,mode='100644')=>mode+' blob abc    '+size+'\t'+name+'\0'
 test('six path checks pass independently of README hints',()=>{
   const files=['README.md','LICENSE','CONTRIBUTING.md','test/a.js','.github/workflows/check.yml']
-  const r=reportFor(args=>args[0]==='ls-tree'?files.map(name=>blob(name)).join(''):'## Kurulum')
+  const r=reportFor(args=>args[0]==='ls-tree'?files.map(name=>blob(name)).join(''):'## Kurulum\nNode.js yükleyin.')
   assert.equal(r.score,100)
   assert.equal(r.missing,0)
-  assert.match(r.summary,/Setup\*\* — Likely match/)
+  assert.match(r.summary,/Setup\*\* — Likely setup instructions found/)
   assert.match(r.summary,/Usage\*\* — Give/)
+})
+test('action distinguishes an empty heading and linked external guide without changing score',()=>{
+  for(const [text,expected] of [['## Setup',/Heading found, no instructions yet/],['## Setup\n[Guide](docs/setup.md)',/Partial: links to separate setup docs/]]){
+    const r=reportFor(args=>args[0]==='ls-tree'?blob('README.md'):text)
+    assert.equal(r.score,33)
+    assert.match(r.summary,expected)
+  }
 })
 test('symlinks and oversized README blobs are never read',()=>{
   for(const entry of [blob('README.md',5,'120000'),blob('README.md',512001),'']){

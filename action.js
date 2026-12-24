@@ -24,7 +24,7 @@ function reportFor(run){
   lines.push('','### README hints','')
   if(doc && /^100(644|755)$/.test(doc.mode) && doc.size<=512000){
     for(const hint of readmeReview(run(['cat-file','blob',doc.id])))
-      lines.push('- **'+hint.label+'** — '+(hint.ok?'Likely match':hint.tip))
+      lines.push('- **'+hint.label+'** — '+(hint.message || (hint.ok?'Likely match':hint.tip)))
   }else lines.push('No eligible README. Symlinks and files above 512,000 bytes are skipped.')
   lines.push('','[Check a README draft in your browser](https://ozgungul09.github.io/RepoReady/readme-checker.html)','')
   return {score,missing,summary:lines.join('\n')}

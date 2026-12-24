@@ -10,10 +10,10 @@ function reviewDraft(){
   const value=source.value.trim()
   const hints=value?readmeReview(value):[]
   $('#matches').textContent=value
-    ? hints.filter(h=>h.ok).length+' of '+hints.length+' README hints matched'
+    ? hints.filter(h=>h.ok).length+' of '+hints.length+' README hints matched'+(hints.some(h=>h.status==='docs')?' · 1 partial (setup docs linked)':'')
     : 'Start typing to see suggestions.'
   $('#suggestions').replaceChildren(...hints.map(h=>
-    textElement('li',h.label+' — '+(h.ok?'Likely match':h.tip))))
+    textElement('li',h.label+' — '+(h.message || (h.ok?'Likely match':h.tip)))))
   $('#example').disabled=source.value.length>0
   $('#erase').disabled=!source.value
 }
