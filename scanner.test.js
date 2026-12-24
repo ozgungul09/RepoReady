@@ -51,3 +51,28 @@ test('oversized README keeps file score without a second request',async t=>{
   assert.match(rows.note,/500 KB/)
 })
 test('skip example headings in code fences',()=>assert.equal(readmeReview('\x60\x60\x60md\n## Setup\n\x60\x60\x60')[1].ok,false))
+
+test('Turkish setup headings with different casing affect only the setup hint',()=>{
+  const baseline=readmeReview('')
+  for(const heading of ['## Kurulum','## kurulum','## KURULUM','## Başlarken','## BAŞLARKEN','## başlarken','   ### Başlarken ##\r\n']){
+    const review=readmeReview(heading)
+    assert.equal(review[1].ok,true,heading)
+    assert.deepEqual(review.filter(item=>item.label!=='Setup'),baseline.filter(item=>item.label!=='Setup'))
+  }
+})
+
+test('Turkish setup words in prose, comments and fenced examples do not qualify',()=>{
+  for(const text of [
+    'Kurulum hakkında bilgi',
+    '## Kurulum notları',
+    '<!--\n## Başlarken\n-->',
+    '\x60\x60\x60md\n## Kurulum\n\x60\x60\x60',
+    '   ~~~~md\n   ## Başlarken\n   ~~~\n   ## Kurulum\n   ~~~~',
+    '\x60\x60\x60md\n## Kurulum'
+  ]) assert.equal(readmeReview(text)[1].ok,false,text)
+})
+
+test('a comment opener inside a code example does not hide a later real heading',()=>{
+  const text='\x60\x60\x60text\n<!--\n\x60\x60\x60\n## Kurulum\n<!-- note -->'
+  assert.equal(readmeReview(text)[1].ok,true)
+})

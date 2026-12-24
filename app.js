@@ -77,7 +77,7 @@ $('#download').onclick=()=>{
     if(!r.ok) r.steps.forEach((s,i)=>lines.push((i+1)+'. '+s))
     lines.push('')
   }
-  lines.push('## README review','',report.note||'English wording hints, separate from the score.')
+  lines.push('## README review','',report.note||'English hints and Turkish setup headings, separate from the score.')
   for(const r of report.review||[]) lines.push('- '+r.label+' — '+(r.ok?'Likely match':r.tip))
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown'}))

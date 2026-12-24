@@ -43,11 +43,41 @@ function portability(files){
   return [...issues]
 }
 
+function hasTurkishSetupHeading(text){
+  let fence=''
+  let inComment=false
+  for(let line of text.split(/\r?\n/)){
+    const marker=/^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
+    if(fence){
+      if(marker && marker[1][0]===fence[0] && marker[1].length>=fence.length && !marker[2].trim()) fence=''
+      continue
+    }
+    if(!inComment && marker && (marker[1][0]==='~' || !marker[2].includes('`'))){
+      fence=marker[1]
+      continue
+    }
+    if(inComment){
+      const end=line.indexOf('-->')
+      if(end<0) continue
+      line=line.slice(end+3)
+      inComment=false
+    }
+    line=line.replace(/<!--.*?-->/g,'')
+    const comment=line.indexOf('<!--')
+    if(comment>=0){
+      line=line.slice(0,comment)
+      inComment=true
+    }
+    if(/^ {0,3}#{1,6}[ \t]+(?:kurulum|başlarken)(?:[ \t]+#+)?[ \t]*$/iu.test(line)) return true
+  }
+  return false
+}
+
 function readmeReview(text){
   const prose=text.replace(/^(?:```|~~~)[\s\S]*?^(?:```|~~~).*$/gm,'').replace(/<!--[\s\S]*?-->/g,'')
   return [
     ['Project purpose',prose.split('\n').some(line=>/^[\p{L}\d]/u.test(line.trim()) && line.trim().length>=40),'Describe who it helps and what problem it solves in a sentence.'],
-    ['Setup',/\b(install\w*|getting started|quick ?start|prerequisites|run locally|setup|no installation)\b/i.test(prose),'Explain how to install or open the project. Include prerequisites.'],
+    ['Setup',/\b(install\w*|getting started|quick ?start|prerequisites|run locally|setup|no installation)\b/i.test(prose) || hasTurkishSetupHeading(text),'Explain how to install or open the project. Include prerequisites.'],
     ['Usage',/\b(usage|examples?|how to use|try (it|a|the)|tutorial|demo)\b/i.test(prose),'Give one example input and the expected result.'],
     ['Contributing',/\b(contribut\w*|pull requests?|report a bug)\b/i.test(prose),'Link to the contribution guide or issue tracker.']
   ].map(([label,ok,tip])=>({label,ok,tip}))

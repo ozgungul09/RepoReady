@@ -21,7 +21,7 @@ A browser-based checklist for your first open-source release. Paste a public Git
 
 ## New in v0.2.0
 
-- **README review** looks for a descriptive line and English phrases about setup, usage and contributions. It skips common fenced code and comments. These clues cannot establish whether the instructions work.
+- **README review** looks for a descriptive line and English phrases about setup, usage and contributions. Setup also recognizes Turkish headings such as `## Kurulum` and `## Başlarken`. It skips common fenced code and comments. These clues cannot establish whether the instructions work.
 - **Markdown toolkit** generates missing sections, a contribution guide and a project-specific checklist. Edit placeholders before publishing. If the README could not be read, check the existing file before using the starter.
 - **Score badges** use Shields.io. Select the badge after a live scan and paste the Markdown into your README. Regenerate after changes. Each image is a dated snapshot, and the link pre-fills a new scan.
 - **Comparison and history** let you compare a second repository or a saved result. Pick a recent project to scan it again. Clear history removes the local list.
