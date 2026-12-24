@@ -12,6 +12,12 @@
 
 A browser-based checklist for your first open-source release. Paste a public GitHub link, see which files a new contributor might struggle to find, and take a Markdown checklist back to your project. No account, token or installation required.
 
+## Check a draft before pushing
+
+[Open the README checker](https://ozgungul09.github.io/RepoReady/#lab) and load the example. Add a `## Setup` heading and explain how to run the project. Watch the hints change as you type. RepoReady keeps the draft in the tab and leaves your scan history untouched. A matching heading cannot prove the steps work.
+
+After a live scan, **Copy rescan link** gives a teammate a link with just the public repository name. They choose when to scan the current version. To preserve today's results, download the report instead.
+
 ## Try a one-minute review
 
 1. Choose **Try a sample**. The example scores 67/100 because it passes four of six checks.

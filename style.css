@@ -96,3 +96,14 @@ td,th{padding:10px;border-bottom:1px solid var(--line)}
 @media(max-width:740px){.tools{grid-template-columns:1fr}.tools section{padding:15px}td,th{padding:7px 3px;font-size:13px}}
 
 .feedback{text-align:center;margin:22px 0;font-size:14px}.feedback a{display:inline-block;padding:6px}
+
+[hidden]{display:none!important}
+#lab{max-width:720px;margin:0 auto 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+#lab summary{justify-content:space-between;color:var(--accent)}
+#lab summary:after{flex:none}
+.editor{padding:4px 20px 20px}
+.editor p,.editor li{font-size:14px;line-height:1.5}
+.editor ul{padding-left:20px}
+.editor li{margin-bottom:7px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#address{overflow-wrap:anywhere}
