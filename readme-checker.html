@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free README checker for GitHub projects | RepoReady</title>
+<meta name="description" content="Paste Markdown to check a README for purpose, installation, examples and contribution instructions. No sign-in or upload.">
+<link rel="canonical" href="https://ozgungul09.github.io/RepoReady/readme-checker.html">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg">
+</head>
+<body>
+<header><nav><strong><img src="logo.svg" width="35" height="35" alt="">RepoReady</strong><a href="./">Scan a repository →</a></nav></header>
+<main>
+<div class="intro"><h1>README checker</h1><p>Can a new contributor get started? Paste a draft for four quick checks.</p></div>
+<details id="lab" open>
+<summary>Review your Markdown</summary>
+<div class="editor">
+<label for="source">Paste Markdown or edit the example</label>
+<textarea id="source" rows="9" spellcheck="false" autocomplete="off" maxlength="100000" placeholder="# My project"></textarea>
+<div class="actions"><button class="border" id="example">Load example</button><button id="erase">Clear draft</button></div>
+<p>Checked in this tab. RepoReady never uploads or saves your draft. Up to 100,000 characters.</p>
+<strong id="matches" role="status"></strong><ul id="suggestions"></ul>
+<small>Wording hints only. An English keyword or a Turkish setup heading can match even if the instructions are incomplete.</small>
+</div></details>
+<section class="guide"><h2>Try one small edit</h2>
+<p>Load the example and add <code>## Setup</code>. The checker recognises the heading. Now add the command a new user should run and what they should see. Ask someone to try it from a fresh checkout.</p>
+<h3>What does the checker look for?</h3>
+<p>A descriptive sentence, setup instructions, a usage example and a way to contribute. It looks for English wording and recognises Turkish setup headings such as <code>Kurulum</code> and <code>Başlarken</code>.</p>
+<a href="./">Check your repository’s files and paths →</a></section>
+</main>
+<footer><a href="https://github.com/ozgungul09/RepoReady">View the source on GitHub</a></footer>
+<script src="scanner.js"></script><script src="draft.js"></script>
+</body></html>
