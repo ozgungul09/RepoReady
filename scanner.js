@@ -1,8 +1,10 @@
 function repoName(input) {
-  const match = input.trim().match(/^(?:https:\/\/github\.com\/)?([a-z\d-]+)\/([\w.-]+)\/?$/i)
-  if (!match || /^\.+$/.test(match[2].replace(/\.git$/i,'')) || /^\.git$/i.test(match[2]))
+  const match = input.trim().match(/^(?:https:\/\/github\.com\/([a-z\d-]+)\/([\w.-]+)\/?(?:[?#].*)?|([a-z\d-]+)\/([\w.-]+)\/?)$/i)
+  const owner = match && (match[1] || match[3])
+  const repo = match && (match[2] || match[4])
+  if (!match || /^\.+$/.test(repo.replace(/\.git$/i,'')) || /^\.git$/i.test(repo))
     throw Error('Enter a public GitHub link or owner/repository. Remove any branch or file path.')
-  return match[1]+'/'+match[2].replace(/\.git$/i,'')
+  return owner+'/'+repo.replace(/\.git$/i,'')
 }
 
 function inspect(files) {

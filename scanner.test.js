@@ -2,8 +2,12 @@ const {test}=require('node:test')
 const assert=require('node:assert/strict')
 const {repoName,inspect,scan}=require('./scanner')
 test('link parsing',()=>assert.equal(repoName('https://github.com/a/b.git/'),'a/b'))
+test('link parsing accepts query strings and fragments',()=>{
+  for(const s of ['https://github.com/octocat/Hello-World?tab=readme-ov-file','https://github.com/octocat/Hello-World#readme','https://github.com/octocat/Hello-World/','https://github.com/octocat/Hello-World.git','https://github.com/octocat/Hello-World.git/#readme'])
+    assert.equal(repoName(s),'octocat/Hello-World')
+})
 test('reject unrelated URLs and traversal',()=>{
-  for(const s of ['https://example.org/a/b','a/..','a/b/tree/main']) assert.throws(()=>repoName(s))
+  for(const s of ['https://example.org/a/b','a/..','a/b/tree/main','https://user@github.com/a/b','https://github.com/a/b/tree/main?plain=1','a/b#readme']) assert.throws(()=>repoName(s))
 })
 test('all six checks',()=>assert.ok(inspect(['README.md','LICENSE','docs/contributing.md','src/a.test.js','.github/workflows/test.yml']).every(r=>r.ok)))
 test('Windows conflicts in nested folders',()=>{
