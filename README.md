@@ -1,20 +1,29 @@
 # RepoReady
 
-[![RepoReady 100/100 on 2026-12-22](https://img.shields.io/badge/RepoReady-100%2F100%20%C2%B7%202026--12--22-5044db)](https://ozgungul09.github.io/RepoReady/?repo=ozgungul09%2FRepoReady)
+**Find filenames that collide on another developer’s machine and spot missing setup instructions before your first pull request.** RepoReady checks public GitHub repositories without a login. You can also test paths locally in your browser.
 
-**Can someone run your project from its README?** Check onboarding hints, find paths that collide on Windows or macOS, and compare two repositories side by side.
+[Scan a repository](https://ozgungul09.github.io/RepoReady/) · [Check a README draft](https://ozgungul09.github.io/RepoReady/readme-checker.html) · [Add the GitHub Action](#github-action) · [GitHub Marketplace](https://github.com/marketplace/actions/repoready-repository-checklist)
 
-[Try Hello-World](https://ozgungul09.github.io/RepoReady/?repo=octocat%2FHello-World) → select **Scan repository**, then compare with `ozgungul09/RepoReady`. Look at the individual rows to decide which differences matter for your project.
+## Try a filename collision in 30 seconds
 
+Open the [filename checker](https://ozgungul09.github.io/RepoReady/filename-checker.html), paste these fictional paths and select **Check paths**.
 
+```text
+docs/Guide.md
+docs/guide.md
+```
 
-**Try it in 30 seconds:** [Scan a public repository](https://ozgungul09.github.io/RepoReady/) · [Check a README draft](https://ozgungul09.github.io/RepoReady/readme-checker.html) · [Use the GitHub Action](#github-action) · [GitHub Marketplace](https://github.com/marketplace/actions/repoready-repository-checklist)
+Git can track both paths, but a case-insensitive filesystem can treat them as the same file. A contributor may see only one guide after checkout.
+
+Change the second line to `docs/setup.md` and check again. The collision disappears. In a real project, rename the second file on a case-sensitive checkout with `git mv docs/guide.md docs/setup.md`. Update links such as `[Setup](docs/guide.md)` to `[Setup](docs/setup.md)` and check that links to `docs/Guide.md` still open the original guide.
+
+**Did this catch a real problem or flag something harmless?** [Share one example](https://github.com/ozgungul09/RepoReady/issues/2) with the warning, what you expected and what you changed. An anonymised example is fine.
+
+[Try Hello-World](https://ozgungul09.github.io/RepoReady/?repo=octocat%2FHello-World) → select **Scan repository**, then compare with `ozgungul09/RepoReady`. The score covers six path checks. README hints are separate.
 
 [Check a profile](https://ozgungul09.github.io/RepoReady/profile.html) · [Opt-in leaderboard](https://ozgungul09.github.io/RepoReady/leaderboard.html) · [Install for Chrome](https://ozgungul09.github.io/RepoReady/chrome-extension.html) · [Release checklist](https://ozgungul09.github.io/RepoReady/open-source-checklist.html) · [Check filenames](https://ozgungul09.github.io/RepoReady/filename-checker.html)
 
-If RepoReady helped, [star the repository](https://github.com/ozgungul09/RepoReady) to find updates later. [Share feedback](https://github.com/ozgungul09/RepoReady/issues/2) or [choose a good first issue](https://github.com/ozgungul09/RepoReady/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
-
-A browser-based checklist for your first open-source release. Paste a public GitHub link, see which files a new contributor might struggle to find, and take a Markdown checklist back to your project. No account, token or installation required.
+[Choose a good first issue](https://github.com/ozgungul09/RepoReady/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Contribution guide](CONTRIBUTING.md)
 
 ## Check a draft before pushing
 
@@ -70,7 +79,7 @@ After the first push, scan your project in [RepoReady](https://ozgungul09.github
 3. Enter `octocat/Hello-World` or a public GitHub repository URL and select **Scan repository**.
 4. Select **Download report**. Open the .md file in any text editor.
 
-## New in v0.2.0
+## How the checks work
 
 - **README review** looks for a descriptive line and English phrases about setup, usage and contributions. Setup also recognizes Turkish headings such as `## Kurulum` and `## Başlarken`. Empty setup headings do not count, links to separate documentation are partial, and likely instructions count as a match. Fenced examples outside setup and HTML comments are ignored. This is a heuristic, separate from the six file/path checks; it cannot establish whether the instructions or links work.
 - **Markdown toolkit** generates missing sections, a contribution guide and a project-specific checklist. Edit placeholders before publishing. If the README could not be read, check the existing file before using the starter.
