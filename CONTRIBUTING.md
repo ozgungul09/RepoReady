@@ -17,3 +17,5 @@ Keep checks understandable, avoid unnecessary dependencies and never execute cod
 ## Release checks
 
 Compare octocat/Hello-World with a second public repository. Check README hints, each template, the badge link, history after reload and clearing history. Check narrow screens for horizontal scrolling. Use fictional filenames when reporting private project issues.
+
+If you change a Chrome extension file, rebuild `RepoReady-Chrome.zip` from the files inside `extension/` without an enclosing folder, and commit the source and ZIP together. CI compares every archive file with Git HEAD and rejects stale, missing, extra or duplicate files. With Python 3.9+ installed, you can run `python3 scripts/check_extension_package.py` after committing the update to check the same bytes locally.
