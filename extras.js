@@ -27,7 +27,7 @@ if(paths){
       li.textContent=issue
       details.append(li)
     }
-    message.textContent=lines.length+' paths checked. '+(issues.length?'Review the warnings below.':'No common conflicts detected.')
+    message.textContent=lines.length+(lines.length===1?' path checked. ':' paths checked. ')+(issues.length?'Review the warnings below.':'No common conflicts detected.')
     window.rrCount?.('paths_check')
   }
   const sample='docs/Guide.md\ndocs/guide.md'
