@@ -30,8 +30,31 @@ if(paths){
     message.textContent=lines.length+' paths checked. '+(issues.length?'Review the warnings below.':'No common conflicts detected.')
     window.rrCount?.('paths_check')
   }
-  paths.oninput=reset
+  const sample='docs/Guide.md\ndocs/guide.md'
+  const load=document.querySelector('#loadPaths')
+  const windows=document.querySelector('#windowsPaths')
+  const fix=document.querySelector('#fixPaths')
+  function syncExamples(){
+    load.disabled=windows.disabled=paths.value.length>0
+    fix.hidden=paths.value!==sample
+  }
+  function showExample(value){
+    if(paths.value) return
+    paths.value=value
+    syncExamples()
+    check()
+  }
+  paths.oninput=()=>{reset();syncExamples()}
   document.querySelector('#testPaths').onclick=check
-  document.querySelector('#clearPaths').onclick=()=>{paths.value='';reset();paths.focus()}
-  document.querySelector('#loadPaths').onclick=()=>{paths.value='docs/Guide.md\ndocs/guide.md\nassets/CON.txt';check()}
+  document.querySelector('#clearPaths').onclick=()=>{paths.value='';reset();syncExamples();paths.focus()}
+  load.onclick=()=>showExample(sample)
+  windows.onclick=()=>showExample('assets/CON.txt')
+  fix.onclick=()=>{
+    if(paths.value!==sample) return
+    paths.value='docs/Guide.md\ndocs/setup.md'
+    syncExamples()
+    check()
+    paths.focus()
+  }
+  syncExamples()
 }
