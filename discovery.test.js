@@ -85,5 +85,5 @@ test('extension renders a partial setup guide without following its link',async(
   for(const file of ['scanner.js','popup.js'])await vm.runInNewContext(fs.readFileSync('extension/'+file,'utf8'),context)
   await new Promise(resolve=>setImmediate(resolve));await nodes['#run'].onclick()
   assert.equal(calls.length,2);assert.ok(calls.every(([url,credentials])=>url.startsWith('https://api.github.com/')&&credentials==='omit'))
-  assert.ok(nodes['#results'].children.some(r=>r.textContent.includes('Partial: links to separate setup docs')))
+  assert.ok(nodes['#results'].children.some(r=>r.textContent.includes('Partial: links to separate setup docs') && r.textContent.includes('Setup heading (line 1), link on line 2')))
 })

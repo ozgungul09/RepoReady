@@ -37,7 +37,7 @@ Automatically repeat RepoReady's six path checks and separate README hints on pu
 
 ### Try it on one pull request
 
-[Preview the job summary](https://github.com/ozgungul09/RepoReady/actions/runs/52557281307) or [see how two commits scored 100/100 but received different setup hints](https://github.com/ozgungul09/RepoReady/issues/23). The six path checks can pass even when a README has an empty setup section.
+[Preview the job summary](https://github.com/ozgungul09/RepoReady/actions/runs/52557281307) or [see how two commits scored 100/100 but received different setup hints](https://github.com/ozgungul09/RepoReady/issues/23). The six path checks can pass even when a README has an empty setup section. Setup hints identify the recognised heading and original README line, or the fallback text or contributor-guide link that produced the result. The hint does not run commands or paste arbitrary README content into the job summary.
 
 To try it before merging, add the workflow below on a branch in a repository you maintain and open a pull request. If your Actions policy allows the run, open its **Summary** and compare one hint with the actual files. [Tell us which warning you would keep, change or remove](https://github.com/ozgungul09/RepoReady/issues/23). A sentence is enough. No need to merge the trial or share private logs.
 
