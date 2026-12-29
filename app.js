@@ -209,7 +209,7 @@ function fillTemplate(){
   const setup=report.review?.find(r=>r.label==='Setup')
   const parts={
     'Project purpose':'[Describe what '+project+' does and who it helps.]',
-    Setup:setup?.status==='docs'?'<!-- Review the existing setup documentation link and add a brief getting-started note if helpful. -->':setup?.status==='empty'?'<!-- Add the following under the existing setup heading. -->\n\n[Requirements and steps to run '+project+' locally.]':'## Setup\n\n[Requirements and steps to run '+project+' locally.]',
+    Setup:setup?.status==='guide'?'<!-- Check the linked CONTRIBUTING.md for setup steps before adding new instructions. -->':setup?.status==='docs'?'<!-- Review the existing setup documentation link and add a brief getting-started note if helpful. -->':setup?.status==='empty'?'<!-- Add the following under the existing setup heading. -->\n\n[Requirements and steps to run '+project+' locally.]':'## Setup\n\n[Requirements and steps to run '+project+' locally.]',
     Usage:'## Usage\n\n[Show one input and its expected output.]',
     Contributing:'## Contributing\n\nPlease [open an issue]('+base+'/issues) to discuss ideas.'
   }

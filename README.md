@@ -27,7 +27,7 @@ Change the second line to `docs/setup.md` and check again. The collision disappe
 
 ## Check a draft before pushing
 
-[Open the README checker](https://ozgungul09.github.io/RepoReady/readme-checker.html) and load the example. Add a `## Setup` heading to see the empty-heading warning. Add a link to a setup guide for a partial match, or describe the requirements and steps for a likely match. Watch the hints change as you type. RepoReady keeps the draft in the tab and leaves your scan history untouched. It never follows documentation links or verifies that the steps work.
+[Open the README checker](https://ozgungul09.github.io/RepoReady/readme-checker.html) and load the example. Add a `## Setup` heading to see the empty-heading warning. Add a link to a setup guide for a partial match, or describe the requirements and steps for a likely match. If no setup section or instructions are detected, a Markdown link to CONTRIBUTING.md can suggest where to look next without changing the score. Watch the hints change as you type. RepoReady keeps the draft in the tab and leaves your scan history untouched. It never follows documentation links or verifies that the steps work.
 
 After a live scan, **Copy rescan link** gives a teammate a link with just the public repository name. They choose when to scan the current version. To preserve today's results, download the report instead.
 
