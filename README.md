@@ -33,7 +33,7 @@ After a live scan, **Copy rescan link** gives a teammate a link with just the pu
 
 ## GitHub Action
 
-Automatically repeat RepoReady's six path checks and separate README hints on pull requests. The current release is [v0.3.2](https://github.com/ozgungul09/RepoReady/releases/tag/v0.3.2), also available in the [GitHub Marketplace](https://github.com/marketplace/actions/repoready-repository-checklist). No paid service or API token is needed by the Action itself.
+Automatically repeat RepoReady's six path checks and separate README hints on pull requests. The current release is [v0.3.3](https://github.com/ozgungul09/RepoReady/releases/tag/v0.3.3), also available in the [GitHub Marketplace](https://github.com/marketplace/actions/repoready-repository-checklist). No paid service or API token is needed by the Action itself.
 
 ### Try it on one pull request
 
@@ -44,7 +44,7 @@ To try it before merging, add the workflow below on a branch in a repository you
 ### Add it to your project
 
 1. In your GitHub repository with Actions enabled, create `.github/workflows/repoready.yml`.
-2. Copy the YAML below, or [download the ready-to-use advisory workflow](https://raw.githubusercontent.com/ozgungul09/RepoReady/main/repoready-advisory.yml). The example pins both actions to the reviewed commits; the RepoReady pin is the v0.3.2 release.
+2. Copy the YAML below, or [download the ready-to-use advisory workflow](https://raw.githubusercontent.com/ozgungul09/RepoReady/main/repoready-advisory.yml). The example pins both actions to the reviewed commits; the RepoReady pin is the v0.3.3 release.
 3. Commit the workflow to your default branch. Open or update a pull request to run it, or go to **Actions → RepoReady → Run workflow** for a manual check.
 4. Open the workflow run's **Summary** tab, review the path checks and README hints, and try fixing one item.
 
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ozgungul09/RepoReady@dc899c57b99a3afa3900469d4826539612f96f7c # v0.3.2
+      - uses: ozgungul09/RepoReady@62460be2da30b7825132df6cc6ad8497154ce66b # v0.3.3
         id: readiness
 ```
 

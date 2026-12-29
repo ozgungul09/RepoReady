@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ozgungul09/RepoReady@dc899c57b99a3afa3900469d4826539612f96f7c # v0.3.2
+      - uses: ozgungul09/RepoReady@62460be2da30b7825132df6cc6ad8497154ce66b # v0.3.3
         id: readiness
       - name: Check Action outputs
         env:
