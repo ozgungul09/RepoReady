@@ -51,11 +51,13 @@ function setupLines(text){
   let fence=''
   let example=false
   let inComment=false
-  for(let line of text.split(/\r?\n/)){
+  for(const [index,original] of text.split(/\r?\n/).entries()){
+    let line=original
+    const lineNumber=index+1
     const marker=/^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
     if(fence){
       if(marker && marker[1][0]===fence[0] && marker[1].length>=fence.length && !marker[2].trim()) fence=''
-      else if(!example) result.push({line,code:true})
+      else if(!example) result.push({line,code:true,lineNumber})
       continue
     }
     if(!inComment && marker && (marker[1][0]==='~' || !marker[2].includes('`'))){
@@ -75,7 +77,7 @@ function setupLines(text){
       line=line.slice(0,comment)
       inComment=true
     }
-    result.push({line,code:false})
+    result.push({line,code:false,lineNumber})
   }
   return result
 }
@@ -90,32 +92,32 @@ function isDocsPointer(value){
 }
 
 function setupContent(lines){
-  let link=false
-  for(const {line,code} of lines){
+  let linkLine=null
+  for(const {line,code,lineNumber} of lines){
     let value=line.trim().replace(/^(?:[-+*]|\d+[.)])\s+/, '').trim()
     if(!value || /^(?:[-*_]{3,}|(?:todo|tbd)\b.*|coming soon[.!:]?|placeholder[.!:]?|add setup instructions here[.!:]?|\[[^\[\]]+\]|\[[^\]]+\]:\s*.+)$/i.test(value)) continue
     if(code || /^(?: {4}|\t)\S/.test(line)){
-      if(!/^(?:#|\/\/|<!--|\.{3}$)/.test(value)) return 'instructions'
+      if(!/^(?:#|\/\/|<!--|\.{3}$)/.test(value)) return {state:'instructions',line:lineNumber}
       continue
     }
     // Badges and images are not an installation guide. Do not fetch or validate links.
     value=value.replace(/!?\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)|!\[[^\]]*\]\([^)]*\)/g,'').trim()
     const links=value.match(setupLink)
     if(links){
-      link=true
+      linkLine??=lineNumber
       value=value.replace(setupLink,' ').trim()
       // A short pointer to separate documentation should be partial, not a full match.
       if(isDocsPointer(value)) continue
     }
     // Recognise content conservatively: a command, a sentence or a short instruction.
-    if(!isDocsPointer(value) && /[\p{L}\d]/u.test(value) && (/\s/.test(value.trim()) || /^`[^`]+`$/.test(value))) return 'instructions'
+    if(!isDocsPointer(value) && /[\p{L}\d]/u.test(value) && (/\s/.test(value.trim()) || /^`[^`]+`$/.test(value))) return {state:'instructions',line:lineNumber}
   }
-  return link?'docs':'empty'
+  return linkLine!==null?{state:'docs',line:linkLine}:{state:'empty',line:null}
 }
 
 // A link suggests where to look next. Do not fetch it or assume it contains setup steps.
 function linksContributorGuide(tokens){
-  const references=new Set(), guides=new Set()
+  const references=new Map(), guides=new Set()
   function isGuide(target){
     const path=target.replace(/^<|>$/g,'').split(/[?#]/,1)[0]
     return /(?:^|\/)contributing\.md$/i.test(path)
@@ -134,13 +136,13 @@ function linksContributorGuide(tokens){
       const offset=match.index
       if(offset>0 && line[offset-1]==='!') continue
       const target=/^\[[^\]]+\]\(\s*(\S+?)\s*(?:["'][^"']*["'])?\)$/.exec(link)
-      if(target && isGuide(target[1])) return true
+      if(target && isGuide(target[1])) return token.lineNumber
       const reference=/\]\[([^\]]+)\]$/.exec(link)
-      if(reference) references.add(reference[1].toLowerCase())
+      if(reference && !references.has(reference[1].toLowerCase())) references.set(reference[1].toLowerCase(),token.lineNumber)
     }
   }
-  for(const ref of references) if(guides.has(ref)) return true
-  return false
+  for(const [ref,lineNumber] of references) if(guides.has(ref)) return lineNumber
+  return null
 }
 
 function reviewSetup(text){
@@ -151,7 +153,7 @@ function reviewSetup(text){
     const token=tokens[i]
     let heading=!token.code && /^ {0,3}(#{1,6})[ \t]+(.+?)\s*$/.exec(token.line)
     const next=tokens[i+1]
-    if(!heading && !token.code && token.line.trim() && next && !next.code){
+    if(!heading && !token.code && token.line.trim() && next && !next.code && next.lineNumber===token.lineNumber+1){
       const underline=/^ {0,3}(=+|-+)[ \t]*$/.exec(next.line)
       if(underline){ heading=[null,underline[1][0]==='='?'#':'##',token.line.trim()]; i++ }
     }
@@ -159,7 +161,7 @@ function reviewSetup(text){
       const label=heading[2].replace(/[ \t]+#+[ \t]*$/, '').trim()
       if(active && heading[1].length<=active.level) active=null
       if(setupHeading.test(label)){
-        active={level:heading[1].length,lines:[]}
+        active={level:heading[1].length,label,line:token.lineNumber,lines:[]}
         sections.push(active)
       }
       continue
@@ -167,10 +169,19 @@ function reviewSetup(text){
     if(active) active.lines.push(token)
     else if(!token.code && setupWords.test(token.line)) outside.push(token)
   }
-  const states=sections.map(s=>setupContent(s.lines))
+  const candidates=sections.map(s=>{
+    const match=setupContent(s.lines)
+    return {state:match.state,source:{kind:'heading',heading:s.label,line:s.line,evidenceLine:match.line}}
+  })
   // Do not let a casual keyword elsewhere override an explicitly empty or link-only heading.
-  if(!sections.length) states.push(setupContent(outside))
-  const state=states.includes('instructions')?'instructions':states.includes('docs')?'docs':sections.length?'empty':linksContributorGuide(tokens)?'guide':'missing'
+  if(!sections.length){
+    const match=setupContent(outside)
+    if(match.state!=='empty') candidates.push({state:match.state,source:{kind:'fallback',line:match.line}})
+  }
+  const guideLine=linksContributorGuide(tokens)
+  const winner=candidates.find(s=>s.state==='instructions')||candidates.find(s=>s.state==='docs')||candidates[0]||
+    (guideLine!==null?{state:'guide',source:{kind:'contributing-link',line:guideLine}}:{state:'missing',source:null})
+  const {state,source}=winner
   const tips={
     instructions:'Likely setup instructions found. Test them from a fresh checkout.',
     docs:'Partial: links to separate setup docs. Check that the link works and the instructions are complete.',
@@ -178,7 +189,13 @@ function reviewSetup(text){
     guide:'No setup steps detected in this README. Check the linked CONTRIBUTING.md for prerequisites and local instructions.',
     missing:'Explain how to install or open the project. Include prerequisites.'
   }
-  return {label:'Setup',ok:state==='instructions',tip:tips[state],status:state,message:tips[state]}
+  // Only recognised heading labels and line numbers are included; never copy arbitrary README prose or commands.
+  let location=''
+  if(source?.kind==='heading') location=' Source: '+source.heading+' heading (line '+source.line+')'+
+    (source.evidenceLine!==null?', '+(state==='docs'?'link':'matched content')+' on line '+source.evidenceLine:'')+'.'
+  else if(source?.kind==='fallback') location=' Source: fallback setup-related text (line '+source.line+').'
+  else if(source?.kind==='contributing-link') location=' Source: CONTRIBUTING.md link (line '+source.line+').'
+  return {label:'Setup',ok:state==='instructions',tip:tips[state],status:state,source,message:tips[state]+location}
 }
 
 function readmeReview(text){
