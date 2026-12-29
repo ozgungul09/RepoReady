@@ -82,7 +82,7 @@ function setupLines(text){
   return result
 }
 
-const setupHeading=/^(?:(?:install(?:ation|ing)?|getting started|quick[ -]?start|prerequisites?|run locally|set[ -]?up)(?:\s+(?:guide|instructions|steps))?|kurulum|başlarken)$/iu
+const setupHeading=/^(?:(?:install(?:ation|ing)?|getting started|quick[ -]?start|prerequisites?|run locally|set[ -]?up)(?:\s+(?:guide|instructions|steps))?|kurulum(?:[ \t]+(?:ve|&)[ \t]+kullan[ıiİ]m)?|başlarken)$/iu
 const setupWords=/\b(install\w*|getting started|quick ?start|prerequisites|run locally|setup|no installation)\b/i
 const setupLink=/(?:\[[^\[\]\n]{1,500}\]\((?:[^()\n]|\([^()\n]*\)){1,2048}\)|\[[^\[\]\n]{1,500}\]\[[^\[\]\n]{1,500}\]|<https?:\/\/[^>\s]+>|https?:\/\/[^\s<>]+)/gi
 const pointerWords=new Set('for full more further detailed complete external separate official setup installation install instructions instruction steps documentation docs doc details information guide manual reference page see read refer to follow visit check go click open the a our this below here at on in are is available found please kurulum için bakın belgelere belgeler rehber burada'.split(' '))
@@ -160,7 +160,7 @@ function reviewSetup(text){
     if(heading){
       const label=heading[2].replace(/[ \t]+#+[ \t]*$/, '').trim()
       if(active && heading[1].length<=active.level) active=null
-      if(setupHeading.test(label)){
+      if(setupHeading.test(label.normalize('NFC'))){
         active={level:heading[1].length,label,line:token.lineNumber,lines:[]}
         sections.push(active)
       }
