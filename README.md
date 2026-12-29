@@ -35,6 +35,12 @@ After a live scan, **Copy rescan link** gives a teammate a link with just the pu
 
 Automatically repeat RepoReady's six path checks and separate README hints on pull requests. The current release is [v0.3.1](https://github.com/ozgungul09/RepoReady/releases/tag/v0.3.1), also available in the [GitHub Marketplace](https://github.com/marketplace/actions/repoready-repository-checklist). No paid service or API token is needed by the Action itself.
 
+### Try it on one pull request
+
+[Preview the job summary](https://github.com/ozgungul09/RepoReady/actions/runs/52557281307) or [see how two commits scored 100/100 but received different setup hints](https://github.com/ozgungul09/RepoReady/issues/23). The six path checks can pass even when a README has an empty setup section.
+
+To try it before merging, add the workflow below on a branch in a repository you maintain and open a pull request. If your Actions policy allows the run, open its **Summary** and compare one hint with the actual files. [Tell us which warning you would keep, change or remove](https://github.com/ozgungul09/RepoReady/issues/23). A sentence is enough. No need to merge the trial or share private logs.
+
 ### Add it to your project
 
 1. In your GitHub repository with Actions enabled, create `.github/workflows/repoready.yml`.
