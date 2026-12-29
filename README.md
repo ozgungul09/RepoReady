@@ -8,7 +8,7 @@
 
 
 
-**Try it in 30 seconds:** [Scan a public repository](https://ozgungul09.github.io/RepoReady/) · [Check a README draft](https://ozgungul09.github.io/RepoReady/readme-checker.html) · [Use the GitHub Action](#github-action)
+**Try it in 30 seconds:** [Scan a public repository](https://ozgungul09.github.io/RepoReady/) · [Check a README draft](https://ozgungul09.github.io/RepoReady/readme-checker.html) · [Use the GitHub Action](#github-action) · [GitHub Marketplace](https://github.com/marketplace/actions/repoready-repository-checklist)
 
 [Check a profile](https://ozgungul09.github.io/RepoReady/profile.html) · [Opt-in leaderboard](https://ozgungul09.github.io/RepoReady/leaderboard.html) · [Install for Chrome](https://ozgungul09.github.io/RepoReady/chrome-extension.html) · [Release checklist](https://ozgungul09.github.io/RepoReady/open-source-checklist.html) · [Check filenames](https://ozgungul09.github.io/RepoReady/filename-checker.html)
 
@@ -24,25 +24,38 @@ After a live scan, **Copy rescan link** gives a teammate a link with just the pu
 
 ## GitHub Action
 
-Get a checklist in the Actions job summary on each pull request. Save this as `.github/workflows/repoready.yml`. Use v0.3.1 or later for accurate setup-hint messages. For reproducible runs, pin actions to reviewed commit SHAs.
+Automatically repeat RepoReady's six path checks and separate README hints on pull requests. The current release is [v0.3.1](https://github.com/ozgungul09/RepoReady/releases/tag/v0.3.1), also available in the [GitHub Marketplace](https://github.com/marketplace/actions/repoready-repository-checklist). No paid service or API token is needed by the Action itself.
+
+### Add it to your project
+
+1. In your GitHub repository with Actions enabled, create `.github/workflows/repoready.yml`.
+2. Copy the YAML below, or [download the ready-to-use advisory workflow](https://raw.githubusercontent.com/ozgungul09/RepoReady/main/repoready-advisory.yml). The example pins both actions to the reviewed commits; the RepoReady pin is the v0.3.1 release.
+3. Commit the workflow to your default branch. Open or update a pull request to run it, or go to **Actions → RepoReady → Run workflow** for a manual check.
+4. Open the workflow run's **Summary** tab, review the path checks and README hints, and try fixing one item.
 
 ```yaml
 name: RepoReady
-on: pull_request
+on: [pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: ozgungul09/RepoReady@v0.3.1
+      - uses: ozgungul09/RepoReady@fe8f360b5c61267177394a05d17dfd3230b7413c # v0.3.1
         id: readiness
 ```
 
-Open the run summary to see the six path checks and separate README hints. Missing items are advisory. Outputs `score` and `missing` let you set your own thresholds. The action reads the checked-out Git HEAD, ignores uncommitted files and skips README symlinks and blobs over 512,000 bytes. It makes no API calls and runs no project scripts. To test locally in a clone of RepoReady, run `node action.js` with Git and Node 24.
+This is an **advisory** check. Missing items do not fail the workflow, although an actual execution error can. The `score` and `missing` outputs let you set your own thresholds. The workflow uses read-only repository permissions and disables checkout credential persistence; the Action reads the checked-out Git HEAD, ignores uncommitted files, and skips README symlinks and blobs over 512,000 bytes. It makes no GitHub API calls and runs no project scripts. GitHub still runs the workflow on its runner.
+
+### See an example result
+
+In our [29 December 2026 maintainer smoke-test run](https://github.com/ozgungul09/RepoReady/actions/runs/52544221433), the published Action checked RepoReady itself and returned **100/100**, **0 missing** path checks. The README Setup hint read: “Likely setup instructions found. Test them from a fresh checkout.” This is our own integration test, not an independent user report or a guarantee of code quality.
+
+You can run the same entry point locally in a clone of RepoReady with Git and Node 24: `node action.js`.
 
 ## Automatic badge
 
