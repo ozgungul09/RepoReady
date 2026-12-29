@@ -113,6 +113,36 @@ function setupContent(lines){
   return link?'docs':'empty'
 }
 
+// A link suggests where to look next. Do not fetch it or assume it contains setup steps.
+function linksContributorGuide(tokens){
+  const references=new Set(), guides=new Set()
+  function isGuide(target){
+    const path=target.replace(/^<|>$/g,'').split(/[?#]/,1)[0]
+    return /(?:^|\/)contributing\.md$/i.test(path)
+  }
+  for(const token of tokens){
+    if(token.code || /^(?: {4}|\t)/.test(token.line)) continue
+    const line=token.line.replace(/`+[^`]*`+/g,'')
+    const definition=/^ {0,3}\[([^\]]+)\]:\s*(\S+)/.exec(line)
+    if(definition){
+      if(isGuide(definition[2])) guides.add(definition[1].toLowerCase())
+      continue
+    }
+    for(const match of line.matchAll(setupLink)){
+      const link=match[0]
+      if(link[0]!=='[') continue
+      const offset=match.index
+      if(offset>0 && line[offset-1]==='!') continue
+      const target=/^\[[^\]]+\]\(\s*(\S+?)\s*(?:["'][^"']*["'])?\)$/.exec(link)
+      if(target && isGuide(target[1])) return true
+      const reference=/\]\[([^\]]+)\]$/.exec(link)
+      if(reference) references.add(reference[1].toLowerCase())
+    }
+  }
+  for(const ref of references) if(guides.has(ref)) return true
+  return false
+}
+
 function reviewSetup(text){
   const sections=[], outside=[]
   let active=null
@@ -140,11 +170,12 @@ function reviewSetup(text){
   const states=sections.map(s=>setupContent(s.lines))
   // Do not let a casual keyword elsewhere override an explicitly empty or link-only heading.
   if(!sections.length) states.push(setupContent(outside))
-  const state=states.includes('instructions')?'instructions':states.includes('docs')?'docs':sections.length?'empty':'missing'
+  const state=states.includes('instructions')?'instructions':states.includes('docs')?'docs':sections.length?'empty':linksContributorGuide(tokens)?'guide':'missing'
   const tips={
     instructions:'Likely setup instructions found. Test them from a fresh checkout.',
     docs:'Partial: links to separate setup docs. Check that the link works and the instructions are complete.',
     empty:'Heading found, no instructions yet. Add the requirements and steps to run the project.',
+    guide:'No setup steps detected in this README. Check the linked CONTRIBUTING.md for prerequisites and local instructions.',
     missing:'Explain how to install or open the project. Include prerequisites.'
   }
   return {label:'Setup',ok:state==='instructions',tip:tips[state],status:state,message:tips[state]}
