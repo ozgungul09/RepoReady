@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: ozgungul09/RepoReady@62460be2da30b7825132df6cc6ad8497154ce66b
+      - uses: ozgungul09/RepoReady@f66e5a58fe9ffb802658e5e413d99fd7274f121c
         id: readiness
       - name: Require all six path checks
         if: steps.readiness.outputs.missing != '0'

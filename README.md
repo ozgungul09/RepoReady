@@ -33,7 +33,7 @@ After a live scan, **Copy rescan link** gives a teammate a link with just the pu
 
 ## GitHub Action
 
-Automatically repeat RepoReady's six path checks and separate README hints on pull requests. The current release is [v0.3.3](https://github.com/ozgungul09/RepoReady/releases/tag/v0.3.3), also available in the [GitHub Marketplace](https://github.com/marketplace/actions/repoready-repository-checklist). No paid service or API token is needed by the Action itself.
+Automatically repeat RepoReady's six path checks and separate README hints on pull requests. The current release is [v0.3.4](https://github.com/ozgungul09/RepoReady/releases/tag/v0.3.4), also available in the [GitHub Marketplace](https://github.com/marketplace/actions/repoready-repository-checklist). No paid service or API token is needed by the Action itself.
 
 ### Try it on one pull request
 
@@ -44,7 +44,7 @@ To try it before merging, add the workflow below on a branch in a repository you
 ### Add it to your project
 
 1. In your GitHub repository with Actions enabled, create `.github/workflows/repoready.yml`.
-2. Copy the YAML below, or [download the ready-to-use advisory workflow](https://raw.githubusercontent.com/ozgungul09/RepoReady/main/repoready-advisory.yml). The example pins both actions to the reviewed commits; the RepoReady pin is the v0.3.3 release.
+2. Copy the YAML below, or [download the ready-to-use advisory workflow](https://raw.githubusercontent.com/ozgungul09/RepoReady/main/repoready-advisory.yml). The example pins both actions to the reviewed commits; the RepoReady pin is the v0.3.4 release.
 3. Commit the workflow to your default branch. Open or update a pull request to run it, or go to **Actions → RepoReady → Run workflow** for a manual check.
 4. Open the workflow run's **Summary** tab, review the path checks and README hints, and try fixing one item.
 
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ozgungul09/RepoReady@62460be2da30b7825132df6cc6ad8497154ce66b # v0.3.3
+      - uses: ozgungul09/RepoReady@f66e5a58fe9ffb802658e5e413d99fd7274f121c # v0.3.4
         id: readiness
 ```
 
@@ -87,7 +87,7 @@ After the first push, scan your project in [RepoReady](https://ozgungul09.github
 
 ## How the checks work
 
-- **README review** looks for a descriptive line and English phrases about setup, usage and contributions. Setup also recognizes Turkish headings such as `## Kurulum` and `## Başlarken`. Empty setup headings do not count, links to separate documentation are partial, and likely instructions count as a match. Fenced examples outside setup and HTML comments are ignored. This is a heuristic, separate from the six file/path checks; it cannot establish whether the instructions or links work.
+- **README review** looks for a descriptive line and English phrases about setup, usage and contributions. Setup also recognizes Turkish headings such as `## Kurulum`, `## Kurulum Ve Kullanım` and `## Başlarken`. Empty setup headings do not count, links to separate documentation are partial, and likely instructions count as a match. Fenced examples outside setup and HTML comments are ignored. This is a heuristic, separate from the six file/path checks; it cannot establish whether the instructions or links work.
 - **Markdown toolkit** generates missing sections, a contribution guide and a project-specific checklist. Edit placeholders before publishing. If the README could not be read, check the existing file before using the starter.
 - **Score badges** use Shields.io. Select the badge after a live scan and paste the Markdown into your README. Regenerate after changes. Each image is a dated snapshot, and the link pre-fills a new scan.
 - **Comparison and history** let you compare a second repository or a saved result. Pick a recent project to scan it again. Clear history removes the local list.
