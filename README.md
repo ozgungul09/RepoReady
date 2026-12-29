@@ -24,7 +24,7 @@ After a live scan, **Copy rescan link** gives a teammate a link with just the pu
 
 ## GitHub Action
 
-Get a checklist in the Actions job summary on each pull request. Save this as `.github/workflows/repoready.yml` after the v0.3.0 release. For reproducible runs, pin actions to reviewed commit SHAs.
+Get a checklist in the Actions job summary on each pull request. Save this as `.github/workflows/repoready.yml`. Use v0.3.1 or later for accurate setup-hint messages. For reproducible runs, pin actions to reviewed commit SHAs.
 
 ```yaml
 name: RepoReady
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: ozgungul09/RepoReady@v0.3.0
+      - uses: ozgungul09/RepoReady@v0.3.1
         id: readiness
 ```
 

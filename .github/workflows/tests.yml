@@ -14,3 +14,20 @@ jobs:
           node-version: 24
       - run: node --check app.js
       - run: node --test
+
+  action-smoke:
+    name: Smoke-test released RepoReady Action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ozgungul09/RepoReady@fe8f360b5c61267177394a05d17dfd3230b7413c # v0.3.1
+        id: readiness
+      - name: Check Action outputs
+        env:
+          SCORE: ${{ steps.readiness.outputs.score }}
+          MISSING: ${{ steps.readiness.outputs.missing }}
+        run: |
+          test "$SCORE" = 100
+          test "$MISSING" = 0
